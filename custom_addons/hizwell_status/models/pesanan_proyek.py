@@ -8,16 +8,25 @@ class HizwellPesanan(models.Model):
 
     status_ids = fields.One2many("hizwell.status.dokumen", "pesanan_id", string="Status Dokumen")
     jumlah_belum_lengkap = fields.Integer(string="Dokumen Belum Lengkap",
-                                          compute="_compute_belum_lengkap", store=True)
+                                          compute="_compute_jumlah_belum_lengkap", store=True)
     dokumen_belum_lengkap = fields.Char(string="Dokumen yang Belum Ada",
-                                        compute="_compute_belum_lengkap")
+                                        compute="_compute_dokumen_belum_lengkap")
+
+    def _status_belum_ada(self):
+        self.ensure_one()
+        return self.status_ids.filtered(lambda s: s.status == "belum_ada")
+
+    # Dua metode terpisah: satu field store, satu tidak (Odoo memperingatkan bila digabung)
+    @api.depends("status_ids.status", "status_ids.jenis_dokumen")
+    def _compute_jumlah_belum_lengkap(self):
+        for rec in self:
+            rec.jumlah_belum_lengkap = len(rec._status_belum_ada())
 
     @api.depends("status_ids.status", "status_ids.jenis_dokumen")
-    def _compute_belum_lengkap(self):
+    def _compute_dokumen_belum_lengkap(self):
         label = dict(JENIS_DOKUMEN)
         for rec in self:
-            kosong = rec.status_ids.filtered(lambda s: s.status == "belum_ada")
-            rec.jumlah_belum_lengkap = len(kosong)
+            kosong = rec._status_belum_ada()
             rec.dokumen_belum_lengkap = ", ".join(label[s.jenis_dokumen] for s in kosong) or "Lengkap"
 
     def _buat_status_dokumen(self):
