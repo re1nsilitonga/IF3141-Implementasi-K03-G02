@@ -1,4 +1,3 @@
-from . import test_penawaran
 from odoo.exceptions import AccessError, UserError
 from odoo.tests.common import TransactionCase, tagged
 
@@ -12,7 +11,10 @@ class TestPenawaran(TransactionCase):
         Users = cls.env["res.users"].with_context(no_reset_password=True)
 
         def user(login, group):
-            return Users.create({"name": login, "login": login, "groups_id": [(6, 0, [ref(group).id])]})
+            return Users.create({
+                "name": login, "login": login, "email": f"{login}@example.com",
+                "groups_id": [(6, 0, [ref(group).id])],
+            })
 
         cls.sales = user("p_sales", "hizwell_base.group_staf_sales")
         cls.admin = user("p_admin", "hizwell_base.group_staf_administrasi")

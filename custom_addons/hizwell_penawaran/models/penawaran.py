@@ -172,7 +172,10 @@ class HizwellPenawaran(models.Model):
             "disetujui_revisi_oleh": self.env.user.id,
             "tanggal_persetujuan_revisi": fields.Datetime.now(),
         })
-        self.message_post(body=_("Revisi %s disetujui oleh %s.", self.kode_revisi, self.env.user.name))
+        self.sudo().message_post(
+            body=_("Revisi %s disetujui oleh %s.", self.kode_revisi, self.env.user.name),
+            author_id=self.env.user.partner_id.id,
+        )
         return True
 
     def action_tandai_terkirim(self):
