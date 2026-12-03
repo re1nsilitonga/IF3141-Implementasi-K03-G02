@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dokumen_hapus_wizard_view_form" model="ir.ui.view">
+        <field name="name">hizwell.dokumen.hapus.wizard.form</field>
+        <field name="model">hizwell.dokumen.hapus.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Hapus Permanen Dokumen">
+                <p class="text-danger">Dokumen akan dihapus permanen dan tidak dapat dikembalikan. Penghapusan dicatat pada riwayat proyek atau pesanan.</p>
+                <group>
+                    <field name="dokumen_id" readonly="1"/>
+                    <field name="nama_berkas"/>
+                    <field name="keuangan_impor"/>
+                    <field name="batas_retensi" invisible="not keuangan_impor"/>
+                    <field name="alasan" placeholder="Tuliskan alasan penghapusan"/>
+                </group>
+                <footer>
+                    <button name="action_hapus" type="object" string="Hapus Permanen" class="btn-danger"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

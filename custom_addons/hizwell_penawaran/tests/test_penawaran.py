@@ -103,6 +103,16 @@ class TestPenawaran(TransactionCase):
         with self.assertRaises(UserError):
             pnw.line_ids[0].with_user(self.sales).write({"jumlah": 9})
 
+    def test_hapus_terbit_hanya_direktur_utama(self):
+        # QR-01: Staf Sales tidak bisa menghapus penawaran Terbit, Direktur Utama bisa
+        self._setujui_templat()
+        pnw = self._penawaran()
+        pnw.with_user(self.sales).action_terbitkan()
+        with self.assertRaises(UserError):
+            pnw.with_user(self.sales).unlink()
+        pnw.with_user(self.dirut).unlink()
+        self.assertFalse(pnw.exists())
+
     def test_revisi(self):
         self._setujui_templat()
         pnw = self._penawaran()

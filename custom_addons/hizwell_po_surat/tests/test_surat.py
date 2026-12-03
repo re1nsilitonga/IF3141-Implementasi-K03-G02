@@ -35,6 +35,16 @@ class TestSurat(HizwellPoSuratCommon):
         with self.assertRaises(UserError):
             surat.write({"perihal": "Diubah"})
 
+    def test_hapus_surat_terbit_atau_arsip(self):
+        # QR-01: Staf Administrasi tidak bisa menghapus surat Terbit/Diarsipkan, Direktur Utama bisa
+        surat = self._buat_surat()
+        surat.action_terbitkan()
+        baru = surat.buat_revisi("Perbaikan alamat")
+        with self.assertRaises(UserError):
+            surat.with_user(self.admin).unlink()
+        (surat | baru).with_user(self.dirut).unlink()
+        self.assertFalse((surat | baru).exists())
+
     def test_revisi_surat(self):
         surat = self._buat_surat()
         surat.action_terbitkan()

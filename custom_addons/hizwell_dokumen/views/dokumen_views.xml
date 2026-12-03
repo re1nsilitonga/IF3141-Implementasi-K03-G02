@@ -2,22 +2,57 @@
 <odoo>
     <record id="dokumen_view_tree" model="ir.ui.view">
         <field name="name">hizwell.dokumen.tree</field><field name="model">hizwell.dokumen</field>
-        <field name="arch" type="xml"><tree><field name="name"/><field name="nama_berkas"/><field name="jenis_dokumen_id"/><field name="proyek_id"/><field name="pesanan_id"/></tree></field>
+        <field name="arch" type="xml"><tree delete="0"><field name="name"/><field name="nama_berkas"/><field name="nama_berkas_asli" optional="hide"/><field name="jenis_dokumen_id"/><field name="keuangan_impor" optional="show"/><field name="proyek_id"/><field name="pesanan_id"/><field name="batas_retensi" optional="hide"/></tree></field>
     </record>
     <record id="dokumen_view_form" model="ir.ui.view">
         <field name="name">hizwell.dokumen.form</field><field name="model">hizwell.dokumen</field>
         <field name="arch" type="xml">
-            <form><sheet><group><field name="name"/><field name="proyek_id"/><field name="pesanan_id"/><field name="jenis_dokumen_id" domain="[('lingkup', '=', 'proyek' if proyek_id else 'pesanan')]"/><field name="nama_berkas" invisible="1"/><field name="berkas" filename="nama_berkas" widget="binary"/></group></sheet></form>
+            <form delete="0">
+                <header>
+                    <!-- Hapus permanen hanya lewat wizard: wajib alasan, cek retensi, dicatat di induk (QR-01) -->
+                    <button name="action_buka_wizard_hapus" type="object" string="Hapus Permanen"
+                            class="btn-danger" groups="hizwell_base.group_direktur_utama" invisible="not id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name" readonly="keuangan_impor and id"/>
+                            <field name="proyek_id" readonly="keuangan_impor and id"/>
+                            <field name="pesanan_id" readonly="keuangan_impor and id"/>
+                            <field name="jenis_dokumen_id" readonly="keuangan_impor and id"
+                                   domain="[('lingkup', '=', 'proyek' if proyek_id else 'pesanan')]"/>
+                        </group>
+                        <group>
+                            <field name="berkas" filename="nama_berkas_asli" widget="binary" readonly="keuangan_impor and id"/>
+                            <field name="nama_berkas_asli" readonly="1"/>
+                            <field name="nama_berkas" invisible="not id"/>
+                            <field name="keuangan_impor"/>
+                            <field name="batas_retensi" invisible="not keuangan_impor or not id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
         </field>
     </record>
     <record id="dokumen_view_search" model="ir.ui.view">
         <field name="name">hizwell.dokumen.search</field><field name="model">hizwell.dokumen</field>
         <field name="arch" type="xml"><search>
-            <field name="name" string="Cari Dokumen" filter_domain="['|', ('name', 'ilike', self), ('nama_berkas', 'ilike', self)]"/>
+            <field name="name" string="Cari Dokumen" filter_domain="['|', '|', ('name', 'ilike', self), ('nama_berkas', 'ilike', self), ('nama_berkas_asli', 'ilike', self)]"/>
             <field name="nama_berkas"/>
+            <field name="nama_berkas_asli"/>
             <field name="proyek_id" string="Nomor Proyek" filter_domain="[('proyek_id.kode', 'ilike', self)]"/>
             <field name="pesanan_id" string="Nomor Pesanan" filter_domain="[('pesanan_id.name', 'ilike', self)]"/>
             <field name="jenis_dokumen_id"/>
+            <filter name="filter_keuangan" string="Keuangan/Impor" domain="[('keuangan_impor', '=', True)]"/>
+            <separator/>
+            <filter name="filter_arsip" string="Diarsipkan" domain="[('active', '=', False)]"/>
             <group expand="0" string="Kelompokkan">
                 <filter name="grup_proyek" string="Proyek" context="{'group_by':'proyek_id'}"/>
                 <filter name="grup_pesanan" string="Pesanan" context="{'group_by':'pesanan_id'}"/>
