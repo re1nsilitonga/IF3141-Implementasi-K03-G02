@@ -14,7 +14,8 @@ class HizwellPesanan(models.Model):
     vendor_id = fields.Many2one("res.partner", string="Vendor", tracking=True)
     nomor_po_pelanggan = fields.Char(string="Nomor PO Pelanggan", tracking=True)
     tanggal_pesanan = fields.Date(string="Tanggal Pesanan", default=fields.Date.context_today)
-    active = fields.Boolean(default=True)
+    # tracking: arsip dan pemulihan tercatat di riwayat (QR-01)
+    active = fields.Boolean(default=True, tracking=True)
     akses_ids = fields.One2many("hizwell.hak.akses", "pesanan_id", string="Hak Akses")
 
     _sql_constraints = [("name_uniq", "unique(name)", "Nomor pesanan harus unik.")]

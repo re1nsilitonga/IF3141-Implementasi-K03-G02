@@ -77,9 +77,11 @@ class HizwellDokumenPdf(models.AbstractModel):
         return super().copy(default)
 
     def unlink(self):
-        if any(rec.state in ("terbit", "arsip") for rec in self):
+        # QR-01, seragam dengan penawaran: Terbit/Diarsipkan hanya boleh dihapus Direktur Utama
+        if (not self.env.user.has_group("hizwell_base.group_direktur_utama")
+                and any(rec.state in ("terbit", "arsip") for rec in self)):
             raise UserError(_(
                 "Dokumen yang sudah Terbit atau Diarsipkan tidak boleh dihapus. "
-                "Versi lama disimpan di Arsip Revisi."
+                "Hanya Direktur Utama yang dapat menghapusnya."
             ))
         return super().unlink()

@@ -49,8 +49,16 @@ class TestPo(HizwellPoSuratCommon):
             po.baris_ids[0].write({"jumlah": 9})
         with self.assertRaises(UserError):
             po.baris_ids[0].unlink()
+
+    def test_hapus_terbit_hanya_direktur_utama(self):
+        # QR-01: selain Direktur Utama ditolak, Direktur Utama boleh menghapus PO Terbit
+        po = self._buat_po()
+        po.action_terbitkan()
+        self._akses(self.admin, "lihat", pesanan=self.pesanan)
         with self.assertRaises(UserError):
-            po.unlink()
+            po.with_user(self.admin).unlink()
+        po.with_user(self.dirut).unlink()
+        self.assertFalse(po.exists())
 
     def test_gagal_lalu_diulang_tanpa_dokumen_ganda(self):
         po = self._buat_po()

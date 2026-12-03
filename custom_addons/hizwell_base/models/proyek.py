@@ -13,7 +13,8 @@ class HizwellProyek(models.Model):
     pelanggan_id = fields.Many2one("res.partner", string="Pelanggan", required=True, tracking=True)
     nomor_tender = fields.Char(string="Nomor Tender", tracking=True)
     tanggal_tender = fields.Date(string="Tanggal Tender", default=fields.Date.context_today)
-    active = fields.Boolean(default=True)
+    # tracking: arsip dan pemulihan tercatat di riwayat (QR-01)
+    active = fields.Boolean(default=True, tracking=True)
     pesanan_ids = fields.One2many("hizwell.pesanan", "proyek_id", string="Pesanan")
     akses_ids = fields.One2many("hizwell.hak.akses", "proyek_id", string="Hak Akses")
 

@@ -11,4 +11,6 @@ class HizwellJenisDokumen(models.Model):
         [("proyek", "Proyek"), ("pesanan", "Pesanan")],
         string="Lingkup", required=True,
     )
+    # QR-01/CR-02: hanya-lihat bagi selain Direktur Utama dan tunduk pada retensi 10 tahun
+    keuangan_impor = fields.Boolean(string="Dokumen Keuangan/Impor")
     active = fields.Boolean(string="Aktif", default=True)
