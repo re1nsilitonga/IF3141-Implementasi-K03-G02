@@ -27,7 +27,7 @@
                         </group>
                         <group>
                             <field name="berkas" filename="nama_berkas_asli" widget="binary" readonly="keuangan_impor and id"/>
-                            <field name="nama_berkas_asli" readonly="1"/>
+                            <field name="nama_berkas_asli" readonly="1" force_save="1"/>
                             <field name="nama_berkas" invisible="not id"/>
                             <field name="keuangan_impor"/>
                             <field name="batas_retensi" invisible="not keuangan_impor or not id"/>

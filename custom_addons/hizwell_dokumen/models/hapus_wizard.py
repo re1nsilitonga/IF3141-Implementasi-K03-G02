@@ -42,5 +42,15 @@ class HizwellDokumenHapusWizard(models.TransientModel):
             self.env.user.name, alasan,
         )
         induk.message_post(body=body, author_id=self.env.user.partner_id.id)
+        # Simpan referensi induk sebelum unlink, lalu kembali ke form induk agar klien tidak
+        # memuat ulang dokumen yang sudah terhapus ("Can't fetch record(s)").
+        induk_model, induk_id = induk._name, induk.id
         dok.with_context(**{CTX_HAPUS: True}).unlink()
-        return {"type": "ir.actions.act_window_close"}
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": induk_model,
+            "res_id": induk_id,
+            "view_mode": "form",
+            "views": [(False, "form")],
+            "target": "current",
+        }
