@@ -39,6 +39,7 @@
     <record id="hizwell_laporan_status_view_tree" model="ir.ui.view">
         <field name="name">hizwell.pesanan.laporan.status.tree</field>
         <field name="model">hizwell.pesanan</field>
+        <field name="priority">20</field>
         <field name="arch" type="xml">
             <tree create="0" delete="0" default_order="jumlah_belum_lengkap desc"
                   decoration-danger="jumlah_belum_lengkap > 0"
