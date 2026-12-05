@@ -4,11 +4,13 @@ Implementasi sistem informasi Tugas Besar IF3141 Sistem Informasi, dibangun deng
 
 ## Identitas Kelompok
 
-| | |
-|---|---|---|
-| Kelompok | **G02** |
-| Kelas | **K03** |
-| Nama sistem | Sistem Pengelolaan Dokumen dan Templat Tender Terpusat (aplikasi **Dokumen Hizwell** di Odoo) |
+| Keterangan | Informasi |
+| --- | --- |
+| Nama kelompok | Kelompok 02 |
+| Nomor kelompok | G02 |
+| Nomor kelas | K03 |
+| Nama sistem | Sistem Pengelolaan Dokumen dan Templat Tender Terpusat |
+| Nama aplikasi di Odoo | Dokumen Hizwell |
 | Perusahaan | PT Hizwell Sejahtera Indonesia |
 
 ### Anggota
