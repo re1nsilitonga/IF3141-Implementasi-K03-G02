@@ -1,6 +1,150 @@
-# Pengelolaan Dokumen dan Templat Tender Terpusat
+# Sistem Pengelolaan Dokumen dan Templat Tender Terpusat — PT Hizwell Sejahtera Indonesia
 
-Sistem pengelolaan dokumen dan templat tender terpusat untuk PT Hizwell Sejahtera Indonesia, dibangun di atas Odoo 17 Community dan PostgreSQL 16 (Docker). Tugas besar IF3141 Sistem Informasi, kelompok K03-G02.
+Implementasi sistem informasi Tugas Besar IF3141 Sistem Informasi, dibangun dengan Odoo 17 Community dan PostgreSQL 16 di Docker.
+
+## Identitas Kelompok
+
+| | |
+|---|---|
+| Kelompok | **G02** |
+| Kelas | **K03** |
+| Nama sistem | Sistem Pengelolaan Dokumen dan Templat Tender Terpusat (aplikasi **Dokumen Hizwell** di Odoo) |
+| Perusahaan | PT Hizwell Sejahtera Indonesia |
+
+### Anggota
+
+| No | Nama | NIM |
+|---|---|---|
+| 1 | Faiq Azzam Nafidz | 13524003 |
+| 2 | Marcel Luther Sitorus | 13524063 |
+| 3 | Reinsen Silitonga | 13524093 |
+| 4 | Reynard Anderson Wijaya | 13524111 |
+| 5 | Muh. Hartawan Haidir | 13524147 |
+
+## Deskripsi Sistem
+
+PT Hizwell Sejahtera Indonesia adalah perusahaan pengadaan yang mengikuti tender, menyusun penawaran, menerbitkan PO dan surat, serta mengurus dokumen impor untuk setiap pesanan pelanggan. Sebelumnya dokumen tersebar di komputer masing-masing staf dan surel, dengan penamaan berkas yang tidak seragam. Akibatnya dokumen sulit dicari, templat penawaran dan surat sering memakai versi lama, dan kelengkapan dokumen tender maupun pesanan sulit dipantau. Sistem ini menjadi satu tempat terpusat untuk menyimpan, menamai, mencari, dan memantau seluruh dokumen tersebut, yang dikelompokkan per proyek tender dan per pesanan.
+
+Sistem dibangun sebagai lima modul Odoo yang dikembangkan dari nol (*custom add-ons from scratch*) dan dikumpulkan dalam satu aplikasi, **Dokumen Hizwell**. Fiturnya meliputi unggah dan pencarian dokumen PDF dengan penamaan baku (FR-01), hak akses melihat atau mengubah per proyek dan pesanan (FR-02), templat penawaran yang harus disetujui Direktur Wilayah beserta penyusunan dokumen penawaran (FR-03, FR-09), pembuatan PO dan surat dari templat baku lengkap dengan PDF dan riwayat revisi (FR-04, FR-05), serta daftar periksa dokumen tender, status dokumen pesanan, dan laporan kelengkapan (FR-06 sampai FR-08). Ketentuan perusahaan juga diterapkan langsung di sistem. Data hanya dapat diarsipkan, dan penghapusan permanen hanya boleh dilakukan Direktur Utama (QR-01). Dokumen keuangan dan impor disimpan selama masa retensi 10 tahun dan tidak dapat dihapus selama masa itu (CR-02).
+
+Sistem memiliki empat peran sesuai jabatan di perusahaan: Staf Sales dan Marketing, Staf Administrasi, Direktur Wilayah, dan Direktur Utama. Rincian hak tiap peran ada di bagian [Grup jabatan dan hak akses](#grup-jabatan-dan-hak-akses).
+
+## Cara Menjalankan Sistem
+
+### Prasyarat
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/Mac) atau Docker Engine (Linux) dalam keadaan menyala
+- Git
+- Port **8069** belum dipakai aplikasi lain
+
+> Contoh perintah di bawah memakai Command Prompt Windows. Di Linux, Mac, atau WSL, ganti `copy` dengan `cp` dan `type` dengan `cat`.
+
+### 1. Clone repository
+
+```bash
+git clone https://github.com/re1nsilitonga/IF3141-Implementasi-K03-G02.git
+cd IF3141-Implementasi-K03-G02
+```
+
+### 2. Siapkan berkas `.env`
+
+```bash
+copy .env.example .env
+```
+
+Isi bawaan sudah bisa dipakai untuk mencoba sistem secara lokal. Ubah `POSTGRES_PASSWORD` bila perlu, dan ubah `ODOO_PORT` bila port 8069 sudah terpakai.
+
+Hasil yang diharapkan:
+
+![Menyalin .env](docs/img/01_salin_env.png)
+
+### 3. Jalankan container
+
+```bash
+docker compose up -d
+docker compose ps
+```
+
+Pada start pertama, Odoo membuat database `odoo_app` (nama diambil dari `ODOO_DB_NAME`). Tunggu sekitar 30 detik sampai inisialisasi selesai.
+
+Hasil yang diharapkan: container `db` berstatus *healthy* dan `web` berstatus *Up*.
+
+![docker compose up](docs/img/02_compose_up.png)
+
+### 4. Pasang modul Hizwell
+
+```bash
+docker compose run --rm web odoo -d odoo_app --without-demo=all --stop-after-init -i hizwell_base,hizwell_dokumen,hizwell_penawaran,hizwell_po_surat,hizwell_status
+docker compose restart web
+```
+
+Odoo memasang kelima modul sesuai urutan ketergantungannya. Akun contoh untuk keempat peran juga dibuat pada langkah ini (lihat [Kredensial](#kredensial)).
+
+Hasil yang diharapkan: log diakhiri dengan `Modules loaded.` tanpa baris `ERROR`.
+
+![Instalasi modul](docs/img/03_instal_modul.png)
+
+### 5. Buka Odoo di browser
+
+Buka http://localhost:8069.
+
+Hasil yang diharapkan: halaman login Odoo muncul.
+
+![Halaman login](docs/img/04_halaman_login.png)
+
+### 6. Login sebagai admin dan periksa instalasi
+
+Login dengan `admin` / `admin`, lalu klik ikon kisi di kiri atas.
+
+Hasil yang diharapkan: aplikasi **Dokumen Hizwell** muncul di menu aplikasi.
+
+![Menu aplikasi](docs/img/05_menu_aplikasi.png)
+
+Di **Apps**, hapus filter *Apps* lalu cari "Hizwell". Kelima modul seharusnya terpasang.
+
+![Modul terpasang](docs/img/06_modul_terpasang.png)
+
+Di **Settings > Users & Companies > Users**, keempat akun peran seharusnya sudah ada.
+
+![Daftar pengguna](docs/img/07_daftar_pengguna.png)
+
+### 7. Login dengan akun tiap peran
+
+Logout, lalu login dengan salah satu akun di bagian [Kredensial](#kredensial) dan buka **Dokumen Hizwell**. Menu yang tampil menyesuaikan peran. Contohnya, menu **Konfigurasi** (Hak Akses Dokumen, Pelanggan dan Vendor, Jenis Dokumen) hanya muncul untuk Direktur Utama.
+
+| Peran | Hasil yang diharapkan |
+|---|---|
+| Staf Sales dan Marketing (`staf.sales`) | ![Staf Sales](docs/img/08_role_staf_sales.png) |
+| Staf Administrasi (`staf.administrasi`) | ![Staf Administrasi](docs/img/09_role_staf_administrasi.png) |
+| Direktur Wilayah (`direktur.wilayah`) | ![Direktur Wilayah](docs/img/10_role_direktur_wilayah.png) |
+| Direktur Utama (`direktur.utama`) | ![Direktur Utama](docs/img/11_role_direktur_utama.png) |
+
+### Menghentikan sistem
+
+```bash
+docker compose down      # data tetap tersimpan
+docker compose down -v   # menghapus SELURUH data
+```
+
+## Kredensial
+
+Semua akun dibuat otomatis saat modul `hizwell_base` dipasang (`custom_addons/hizwell_base/data/pengguna_data.xml`). Nama orang pada akun contoh adalah fiktif.
+
+| Peran | Nama | Login | Password |
+|---|---|---|---|
+| Staf Sales dan Marketing | Dimas Pratama | `staf.sales` | `12345678` |
+| Staf Administrasi | Rina Marlina | `staf.administrasi` | `12345678` |
+| Direktur Wilayah | Agus Santoso | `direktur.wilayah` | `12345678` |
+| Direktur Utama | Hendra Wijaya | `direktur.utama` | `12345678` |
+| Administrator Odoo (teknis) | Administrator | `admin` | `admin` |
+
+Akun `admin` juga termasuk grup Direktur Utama. Untuk deployment sungguhan, ganti semua password di atas atau arsipkan akun contoh.
+
+Catatan hak akses: data proyek dan pesanan hanya terlihat oleh pengguna yang diberi hak akses pada proyek/pesanan tersebut, atau oleh pembuatnya. Agar peran lain bisa melihat data yang dibuat Direktur Utama, atur hak aksesnya di **Dokumen Hizwell > Konfigurasi > Hak Akses Dokumen**.
+
+---
+
+# Dokumentasi Teknis
 
 ## Modul
 
@@ -27,32 +171,9 @@ Hak membaca dan mengubah data mengikuti **hak akses per proyek atau pesanan** (M
 
 Sesuai QR-01: selain Direktur Utama hanya dapat mengarsipkan, bukan menghapus. Dokumen keuangan/impor (Invoice, Packing List, Bill of Lading, PIB, BST, Tagihan) hanya-lihat bagi selain Direktur Utama dan tidak dapat dihapus selama masa retensi 10 tahun (CR-02).
 
-## Prasyarat
+## Upgrade modul
 
-- Docker (Docker Desktop di Windows/Mac) dan Git
-- Python 3.11, opsional, hanya untuk lint/IDE (bukan untuk menjalankan Odoo)
-
-## Quick Start
-
-```bash
-cp .env.example .env        # Windows: copy .env.example .env
-# ubah POSTGRES_PASSWORD di .env
-docker compose up -d
-```
-
-Buka http://localhost:8069. Pada start pertama Odoo membuat database `odoo_app` (nama dari `ODOO_DB_NAME`); tunggu sampai halaman login muncul. Login awal: `admin` / `admin`. **Ganti password admin** setelah login.
-
-## Instalasi modul
-
-Pasang kelima modul sekaligus; Odoo mengurutkan sesuai ketergantungan (`hizwell_base`, lalu `hizwell_dokumen`, `hizwell_penawaran`, `hizwell_po_surat`, dan terakhir `hizwell_status`):
-
-```bash
-docker compose run --rm web odoo -d odoo_app --without-demo=all --stop-after-init \
-  -i hizwell_base,hizwell_dokumen,hizwell_penawaran,hizwell_po_surat,hizwell_status
-docker compose restart web
-```
-
-Upgrade setelah mengubah model atau data: ganti `-i` dengan `-u`. Setelah instalasi, Direktur Utama memberi pengguna grup jabatan (Settings > Users) dan mengatur hak akses di **Dokumen Hizwell > Konfigurasi > Hak Akses Dokumen**.
+Setelah mengubah model atau data, jalankan perintah instalasi dengan `-u` sebagai pengganti `-i`. Direktur Utama memberi grup jabatan kepada pengguna baru di **Settings > Users** dan mengatur hak akses di **Dokumen Hizwell > Konfigurasi > Hak Akses Dokumen**.
 
 ## Tes
 
@@ -64,7 +185,7 @@ docker compose run --rm web odoo -d odoo_test --without-demo=all --stop-after-in
   --test-tags /hizwell_base,/hizwell_dokumen,/hizwell_penawaran,/hizwell_po_surat,/hizwell_status
 ```
 
-Ringkasan ada di baris terakhir log, misalnya `0 failed, 0 error(s) of 84 tests`. Untuk menjalankan ulang pada `odoo_test` yang sama, ganti `-i` dengan `-u`, atau pakai nama database baru agar mulai bersih.
+Ringkasan ada di baris terakhir log, misalnya `0 failed, 0 error(s) of 89 tests`. Untuk menjalankan ulang pada `odoo_test` yang sama, ganti `-i` dengan `-u`, atau pakai nama database baru agar mulai bersih.
 
 ## Perintah harian
 
@@ -108,6 +229,7 @@ Skrip di `scripts/` mencadangkan database dan filestore (berkas PDF) ke `dump/`,
 | `custom_addons/` | Lima modul `hizwell_*` (di-mount ke `/mnt/extras-addons`) |
 | `config/odoo.conf` | Konfigurasi Odoo untuk development |
 | `config/odoo.prod.conf.example` | Contoh konfigurasi deployment (tidak dipakai compose) |
+| `docs/img/` | Screenshot untuk README |
 | `dump/` | Hasil backup (di-ignore git) |
 | `scripts/` | Skrip backup/restore (`.sh` dan `.cmd`) |
 | `.env.example` | Contoh variabel lingkungan; salin ke `.env` |
@@ -144,3 +266,15 @@ pylint --rcfile=.pylintrc custom_addons/hizwell_*
 ## Keamanan: development vs deployment
 
 Konfigurasi di repository ini untuk development lokal: kredensial dari `.env`, database tidak membuka port ke host, dan `admin_passwd` (master password database manager) sengaja tidak diset. Untuk deployment, mulai dari `config/odoo.prod.conf.example` (set `admin_passwd`, `list_db = False`, `proxy_mode`, worker, batas memori) dan jangan memakai `--dev`.
+
+---
+
+# Kesimpulan dan Saran
+
+## Kesimpulan
+
+Sistem Pengelolaan Dokumen dan Templat Tender Terpusat berhasil diimplementasikan di Odoo 17 sebagai lima modul yang dikembangkan dari nol. Seluruh kebutuhan fungsional FR-01 sampai FR-09 dari Milestone 3 sudah tercakup, termasuk penyimpanan dokumen dengan penamaan baku, hak akses per proyek dan pesanan, templat penawaran dengan persetujuan, pembuatan PO dan surat, serta pemantauan kelengkapan dokumen. Batasan perusahaan juga sudah diterapkan, yaitu pengarsipan sebagai pengganti penghapusan dan retensi 10 tahun untuk dokumen keuangan dan impor. Perilaku tersebut diuji dengan 89 tes otomatis yang seluruhnya lulus. Dengan sistem ini, dokumen PT Hizwell Sejahtera Indonesia tidak lagi tersebar dan setiap peran hanya mengakses data yang menjadi bagiannya.
+
+## Saran
+
+Pengembangan berikutnya sebaiknya mencakup penjadwalan backup bulanan secara otomatis (saat ini masih dijalankan manual dengan skrip), pemasangan logo dan kop resmi perusahaan pada PDF, konfigurasi server surel agar notifikasi persetujuan terkirim ke surel pengguna, dan deployment ke server perusahaan dengan konfigurasi produksi (`config/odoo.prod.conf.example`) beserta HTTPS. Sebelum digunakan secara nyata, akun contoh juga perlu diganti dengan akun karyawan sebenarnya, disertai pelatihan singkat untuk tiap peran.
