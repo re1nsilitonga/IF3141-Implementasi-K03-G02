@@ -54,8 +54,6 @@ Semua menu ada di aplikasi **Dokumen Hizwell**. Rincian modul dokumen ada di [`c
 
 Jalankan seluruh perintah dari direktori utama repository yang memuat `docker-compose.yml`. Panduan menggunakan nama database `odoo_app` dan port `8069` sesuai `.env.example`; sesuaikan perintah dan URL apabila konfigurasi diubah.
 
-> **Keterangan tangkapan layar:** Semua gambar berasal dari dokumen Milestone 5 dan menggunakan data contoh dokumentasi. Dokumen sumber tidak memuat tangkapan layar terminal untuk konfigurasi Docker, instalasi modul, atau pembuatan akun. Untuk langkah tersebut, hasil yang diharapkan dijelaskan secara tekstual, tanpa membuat bukti visual baru. Tampilan aplikasi setelah berhasil dijalankan diperlihatkan menggunakan gambar asli pada langkah berikutnya.
-
 ### Langkah 1 — Menyiapkan konfigurasi lingkungan
 
 Salin `.env.example` menjadi `.env`.
