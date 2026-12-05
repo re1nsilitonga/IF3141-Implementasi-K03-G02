@@ -46,6 +46,10 @@ git clone https://github.com/re1nsilitonga/IF3141-Implementasi-K03-G02.git
 cd IF3141-Implementasi-K03-G02
 ```
 
+Hasil yang diharapkan: folder `IF3141-Implementasi-K03-G02` terbentuk dan terminal sudah berada di dalamnya.
+
+![Clone repository](docs/img/00_clone.png)
+
 ### 2. Siapkan berkas `.env`
 
 ```bash
