@@ -12,6 +12,7 @@
         "security/ir.model.access.csv",
         "security/rules.xml",
         "data/sequence_data.xml",
+        "data/pengguna_data.xml",
         "views/hak_akses_views.xml",
         "views/proyek_views.xml",
         "views/pesanan_views.xml",

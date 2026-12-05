@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Satu akun contoh per grup jabatan agar sistem bisa dicoba untuk tiap role
+        langsung setelah instalasi. Semua nama fiktif; sandi seragam: 12345678.
+        noupdate="1": upgrade modul tidak menimpa perubahan (mis. sandi yang sudah diganti).
+        Untuk deployment sungguhan, arsipkan akun ini atau ganti sandinya.
+    -->
+    <data noupdate="1">
+        <record id="user_staf_sales" model="res.users" context="{'no_reset_password': True}">
+            <field name="name">Dimas Pratama</field>
+            <field name="login">staf.sales</field>
+            <field name="password">12345678</field>
+            <field name="email">dimas.pratama@hizwell.example</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('group_staf_sales')])]"/>
+        </record>
+
+        <record id="user_staf_administrasi" model="res.users" context="{'no_reset_password': True}">
+            <field name="name">Rina Marlina</field>
+            <field name="login">staf.administrasi</field>
+            <field name="password">12345678</field>
+            <field name="email">rina.marlina@hizwell.example</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('group_staf_administrasi')])]"/>
+        </record>
+
+        <record id="user_direktur_wilayah" model="res.users" context="{'no_reset_password': True}">
+            <field name="name">Agus Santoso</field>
+            <field name="login">direktur.wilayah</field>
+            <field name="password">12345678</field>
+            <field name="email">agus.santoso@hizwell.example</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('group_direktur_wilayah')])]"/>
+        </record>
+
+        <record id="user_direktur_utama" model="res.users" context="{'no_reset_password': True}">
+            <field name="name">Hendra Wijaya</field>
+            <field name="login">direktur.utama</field>
+            <field name="password">12345678</field>
+            <field name="email">hendra.wijaya@hizwell.example</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('group_direktur_utama')])]"/>
+        </record>
+    </data>
+</odoo>

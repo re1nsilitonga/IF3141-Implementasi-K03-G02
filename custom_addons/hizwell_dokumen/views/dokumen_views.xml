@@ -2,7 +2,8 @@
 <odoo>
     <record id="dokumen_view_tree" model="ir.ui.view">
         <field name="name">hizwell.dokumen.tree</field><field name="model">hizwell.dokumen</field>
-        <field name="arch" type="xml"><tree delete="0"><field name="name"/><field name="nama_berkas"/><field name="nama_berkas_asli" optional="hide"/><field name="jenis_dokumen_id"/><field name="keuangan_impor" optional="show"/><field name="proyek_id"/><field name="pesanan_id"/><field name="batas_retensi" optional="hide"/></tree></field>
+        <field name="arch" type="xml">
+            <tree delete="0"><field name="name"/><field name="nama_berkas"/><field name="nama_berkas_asli" optional="hide"/><field name="jenis_dokumen_id"/><field name="keuangan_impor" optional="show"/><field name="proyek_id"/><field name="pesanan_id"/><field name="batas_retensi" optional="hide"/></tree></field>
     </record>
     <record id="dokumen_view_form" model="ir.ui.view">
         <field name="name">hizwell.dokumen.form</field><field name="model">hizwell.dokumen</field>
@@ -43,7 +44,8 @@
     </record>
     <record id="dokumen_view_search" model="ir.ui.view">
         <field name="name">hizwell.dokumen.search</field><field name="model">hizwell.dokumen</field>
-        <field name="arch" type="xml"><search>
+        <field name="arch" type="xml">
+            <search>
             <field name="name" string="Cari Dokumen" filter_domain="['|', '|', ('name', 'ilike', self), ('nama_berkas', 'ilike', self), ('nama_berkas_asli', 'ilike', self)]"/>
             <field name="nama_berkas"/>
             <field name="nama_berkas_asli"/>
@@ -65,7 +67,8 @@
     <record id="proyek_form_dokumen" model="ir.ui.view">
         <field name="name">hizwell.proyek.form.dokumen</field><field name="model">hizwell.proyek</field>
         <field name="inherit_id" ref="hizwell_base.hizwell_proyek_view_form"/>
-        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
             <button name="action_lihat_dokumen" type="object" class="oe_stat_button" icon="fa-file-pdf-o">
                 <field name="jumlah_dokumen" widget="statinfo" string="Dokumen"/>
             </button>
@@ -74,7 +77,8 @@
     <record id="pesanan_form_dokumen" model="ir.ui.view">
         <field name="name">hizwell.pesanan.form.dokumen</field><field name="model">hizwell.pesanan</field>
         <field name="inherit_id" ref="hizwell_base.hizwell_pesanan_view_form"/>
-        <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
             <button name="action_lihat_dokumen" type="object" class="oe_stat_button" icon="fa-file-pdf-o">
                 <field name="jumlah_dokumen" widget="statinfo" string="Dokumen"/>
             </button>
